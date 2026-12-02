@@ -9,10 +9,6 @@ import {
   updateDispensation,
   deleteDispensation,
   updateDispensationStatus,
-  fetchDispensationTemplate,
-  uploadDispensationTemplate,
-  deleteDispensationTemplate,
-  generateDispensationLetter,
 } from '../utils/api';
 import { FileText, Clock, CheckCircle, XCircle, Loader2, Send, Search, Eye, Download, Upload, File, Trash2, ChevronDown, Pencil, Undo2, Calendar, User, AlertCircle, X, Filter, FileCheck } from 'lucide-react';
 import Modal from '../components/Modal.jsx';
@@ -48,10 +44,6 @@ export default function Dispensasi() {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
 
-  const [adminTab, setAdminTab] = useState('kelola');
-  const [template, setTemplate] = useState(null);
-  const [uploadingTemplate, setUploadingTemplate] = useState(false);
-  const [loadingTemplate, setLoadingTemplate] = useState(false);
   const [previewItem, setPreviewItem] = useState(null);
   const [reviewModal, setReviewModal] = useState(null);
   const [reviewNotes, setReviewNotes] = useState('');
@@ -74,20 +66,8 @@ export default function Dispensasi() {
       }
     } catch { }
     loadDispensations();
-    if (isAdmin) loadTemplate();
   }, []);
 
-  async function loadTemplate() {
-    setLoadingTemplate(true);
-    try {
-      const data = await fetchDispensationTemplate();
-      setTemplate(data);
-    } catch {
-      toast.push('Gagal memuat template', 'error');
-    } finally {
-      setLoadingTemplate(false);
-    }
-  }
 
   useEffect(() => {
     const hasValue = Object.values(form).some((v) => v);
@@ -110,43 +90,7 @@ export default function Dispensasi() {
     }
   }
 
-  const handleTemplateUpload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.name.endsWith('.docx') && !file.name.endsWith('.doc')) {
-      toast.push('Hanya file Word (.doc/.docx) yang diizinkan', 'error');
-      return;
-    }
-    setUploadingTemplate(true);
-    try {
-      const result = await uploadDispensationTemplate(file);
-      setTemplate(result.data);
-      toast.push('Template berhasil diupload', 'success');
-    } catch (err) {
-      toast.push(err?.message || 'Gagal upload template', 'error');
-    } finally {
-      setUploadingTemplate(false);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-    }
-  };
 
-  const handleDeleteTemplate = async () => {
-    const ok = await confirm({
-      title: 'Hapus template surat?',
-      description: 'Template surat akan dihapus dari server.',
-      confirmText: 'Hapus',
-      cancelText: 'Batal',
-      tone: 'danger',
-    });
-    if (!ok || !template?.id) return;
-    try {
-      await deleteDispensationTemplate(template.id);
-      setTemplate(null);
-      toast.push('Template dihapus', 'success');
-    } catch (err) {
-      toast.push(err?.message || 'Gagal hapus template', 'error');
-    }
-  };
 
   const handleReviewSubmit = async () => {
     if (!reviewModal || !reviewStatus) return;
@@ -166,20 +110,6 @@ export default function Dispensasi() {
     }
   };
 
-  const handleGenerateLetter = async (dispensationId) => {
-    if (!template) {
-      toast.push('Upload template terlebih dahulu', 'warning');
-      return;
-    }
-    try {
-      const result = await generateDispensationLetter(dispensationId);
-      setAllItems((prev) => prev.map((item) => (item.id === dispensationId ? { ...item, fileUrl: result.fileUrl } : item)));
-      setItems((prev) => prev.map((item) => (item.id === dispensationId ? { ...item, fileUrl: result.fileUrl } : item)));
-      toast.push('Surat berhasil digenerate', 'success');
-    } catch (err) {
-      toast.push(err?.message || 'Gagal generate surat', 'error');
-    }
-  };
 
   const filteredAllItems = allItems.filter((item) => {
     const matchSearch = !searchTerm || item.nama?.toLowerCase().includes(searchTerm.toLowerCase()) || item.kegiatan?.toLowerCase().includes(searchTerm.toLowerCase()) || item.npm?.includes(searchTerm);
@@ -299,7 +229,7 @@ export default function Dispensasi() {
               <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0" />
               <p className="text-caption text-amber-800">Lengkapi nama dan NPM di profil terlebih dahulu.</p>
             </div>
-            <a href="/profile" className="w-full sm:w-auto px-3 py-1.5 bg-amber-600 text-white text-btn font-medium rounded-md hover:bg-amber-700 text-center">
+            <a href="/profile" className="w-full sm:w-auto px-3 py-1.5 bg-amber-700 text-white text-btn font-medium rounded-lg hover:bg-amber-800 text-center">
               Ke Profil
             </a>
           </div>
@@ -309,7 +239,7 @@ export default function Dispensasi() {
         <div className="bg-white rounded-lg border border-neutral-200">
           <button onClick={() => setFormExpanded(!formExpanded)} className="w-full p-3 sm:p-4 flex items-center justify-between text-left hover:bg-neutral-50">
             <div className="flex items-center gap-2.5 sm:gap-3">
-              <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center ${editingId ? 'bg-blue-100 text-blue-600' : 'bg-primary-100 text-primary-600'}`}>
+              <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center ${editingId ? 'bg-blue-100 text-blue-700' : 'bg-primary-100 text-primary-600'}`}>
                 {editingId ? <Pencil className="w-4 h-4" /> : <Send className="w-4 h-4" />}
               </div>
               <div>
@@ -495,7 +425,7 @@ export default function Dispensasi() {
                               </div>
                             </td>
                             <td className="px-4 py-4">
-                              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-sm font-medium border ${config.color} whitespace-nowrap`}>
+                              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium border ${config.color} whitespace-nowrap`}>
                                 <div className="w-1.5 h-1.5 rounded-full bg-current"></div>
                                 {config.label}
                               </span>
@@ -583,23 +513,6 @@ export default function Dispensasi() {
                           </div>
                         )}
 
-                        {/* File Status for approved */}
-                        {isApproved && (
-                          <div className={`mb-2 p-2 rounded-lg border ${item.fileUrl ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}`}>
-                            <div className="flex items-center gap-1.5">
-                              {item.fileUrl ? (
-                                <>
-                                  <FileCheck className="w-3.5 h-3.5 text-emerald-600" />
-                                  <span className="text-caption-sm font-medium text-emerald-700">Surat tersedia</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Clock className="w-3.5 h-3.5 text-amber-600" />
-                                  <span className="text-caption-sm font-medium text-amber-700">Surat diproses</span>
-                                </>
-                              )}
-                            </div>
-                          </div>
                         )}
 
                         {/* Actions */}
@@ -616,13 +529,13 @@ export default function Dispensasi() {
                               <button onClick={() => startEdit(item)} className="px-2.5 py-1.5 text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors" title="Edit">
                                 <Pencil className="w-3.5 h-3.5" />
                               </button>
-                              <button onClick={() => withdraw(item.id)} className="px-2.5 py-1.5 text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors" title="Tarik">
+                              <button onClick={() => withdraw(item.id)} className="px-2.5 py-1.5 text-red-700 bg-red-50 hover:bg-red-100 rounded-lg transition-colors" title="Tarik">
                                 <Undo2 className="w-3.5 h-3.5" />
                               </button>
                             </>
                           )}
                           {isApproved && item.fileUrl && (
-                            <a href={item.fileUrl} download className="px-2.5 py-1.5 text-emerald-600 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors flex items-center gap-1.5">
+                            <a href={item.fileUrl} download className="px-2.5 py-1.5 text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors flex items-center gap-1.5">
                               <Download className="w-3.5 h-3.5" />
                             </a>
                           )}
@@ -664,7 +577,7 @@ export default function Dispensasi() {
                       <a href={previewItem.fileUrl} target="_blank" rel="noreferrer" className="flex-1 flex items-center justify-center gap-2 py-2.5 border border-blue-300 text-blue-700 font-medium rounded-lg hover:bg-blue-100">
                         <Eye className="w-4 h-4" /> Buka di Tab Baru
                       </a>
-                      <a href={previewItem.fileUrl} download className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700">
+                      <a href={previewItem.fileUrl} download className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800">
                         <Download className="w-4 h-4" /> Download File
                       </a>
                     </div>
@@ -715,33 +628,6 @@ export default function Dispensasi() {
                     </div>
                   )}
 
-                  {/* File Section - Prominent for approved */}
-                  {previewItem.status === 'DISETUJUI' && (
-                    <div className={`p-4 rounded-lg border-2 ${previewItem.fileUrl ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}`}>
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className={`w-12 h-12 rounded-full flex items-center justify-center ${previewItem.fileUrl ? 'bg-emerald-100' : 'bg-amber-100'}`}>
-                          {previewItem.fileUrl ? <FileText className="w-6 h-6 text-emerald-600" /> : <Clock className="w-6 h-6 text-amber-600" />}
-                        </div>
-                        <div>
-                          <p className={`font-semibold ${previewItem.fileUrl ? 'text-emerald-800' : 'text-amber-800'}`}>{previewItem.fileUrl ? '📄 Surat Dispensasi Tersedia!' : '⏳ Menunggu Proses'}</p>
-                          <p className={`text-sm ${previewItem.fileUrl ? 'text-emerald-600' : 'text-amber-600'}`}>{previewItem.fileUrl ? 'Anda dapat preview atau download surat' : 'Admin sedang memproses surat Anda'}</p>
-                        </div>
-                      </div>
-
-                      {previewItem.fileUrl && (
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => setPreviewItem({ ...previewItem, showFilePreview: true })}
-                            className="flex-1 flex items-center justify-center gap-2 py-2.5 border-2 border-emerald-400 text-emerald-700 font-medium rounded-lg hover:bg-emerald-100 transition-colors"
-                          >
-                            <Eye className="w-4 h-4" /> Preview Surat
-                          </button>
-                          <a href={previewItem.fileUrl} download className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 transition-colors">
-                            <Download className="w-4 h-4" /> Download Surat
-                          </a>
-                        </div>
-                      )}
-                    </div>
                   )}
 
                   {previewItem.status === 'DIAJUKAN' && (
@@ -788,7 +674,7 @@ export default function Dispensasi() {
     <div className="space-y-3 sm:space-y-4">
       <div>
         <h1 className="text-lg sm:text-xl font-bold text-neutral-900">Kelola Dispensasi</h1>
-        <p className="text-xs sm:text-sm text-neutral-500 mt-0.5">Review pengajuan dan kelola template surat</p>
+        <p className="text-xs sm:text-sm text-neutral-500 mt-0.5">Review dan kelola pengajuan dispensasi</p>
       </div>
 
       {/* Stats - Responsive Grid */}
@@ -807,20 +693,6 @@ export default function Dispensasi() {
         ))}
       </div>
 
-      {/* Tabs */}
-      <div className="flex gap-1 p-1 bg-neutral-100 rounded-lg w-full overflow-x-auto">
-        {['kelola', 'template'].map((t) => (
-          <button
-            key={t}
-            onClick={() => setAdminTab(t)}
-            className={`flex-1 px-3 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${adminTab === t ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-600 hover:text-neutral-900'}`}
-          >
-            {t === 'kelola' ? 'Pengajuan' : 'Template'}
-          </button>
-        ))}
-      </div>
-
-      {adminTab === 'kelola' && (
         <div className="bg-white rounded-lg border border-neutral-200">
           <div className="p-2.5 sm:p-3 border-b border-neutral-100 flex flex-col sm:flex-row gap-2">
             <div className="flex-1 relative">
@@ -893,60 +765,6 @@ export default function Dispensasi() {
             </div>
           )}
         </div>
-      )}
-
-      {adminTab === 'template' && (
-        <div className="bg-white rounded-lg border border-neutral-200 p-4">
-          <h2 className="font-semibold text-neutral-900 mb-3">Template Surat</h2>
-
-          {loadingTemplate ? (
-            <div className="flex flex-col items-center py-8">
-              <Loader2 className="w-8 h-8 animate-spin text-primary-500 mb-2" />
-              <p className="text-sm text-neutral-500">Memuat template...</p>
-            </div>
-          ) : template ? (
-            <div className="flex items-center gap-3 p-4 bg-neutral-50 rounded-lg border border-neutral-200">
-              <File className="w-10 h-10 text-blue-600 flex-shrink-0" />
-              <div className="flex-1 min-w-0">
-                <p className="font-medium text-neutral-900 truncate">{template.fileName}</p>
-                <p className="text-sm text-neutral-500">Diupload {formatDate(template.uploadedAt)}</p>
-              </div>
-              <button onClick={handleDeleteTemplate} className="p-2 text-red-600 hover:bg-red-50 rounded-md transition-colors" title="Hapus template">
-                <Trash2 className="w-5 h-5" />
-              </button>
-            </div>
-          ) : (
-            <div onClick={() => fileInputRef.current?.click()} className="border-2 border-dashed border-neutral-300 rounded-lg p-6 sm:p-8 text-center hover:border-primary-400 hover:bg-primary-50/50 transition-all">
-              <input ref={fileInputRef} type="file" accept=".doc,.docx" onChange={handleTemplateUpload} className="hidden" />
-              {uploadingTemplate ? (
-                <>
-                  <Loader2 className="w-10 h-10 animate-spin text-primary-500 mx-auto mb-3" />
-                  <p className="font-medium text-neutral-700">Mengupload...</p>
-                  <p className="text-sm text-neutral-500 mt-1">Mohon tunggu</p>
-                </>
-              ) : (
-                <>
-                  <Upload className="w-10 h-10 text-neutral-400 mx-auto mb-3" />
-                  <p className="font-medium text-neutral-700">Upload Template Surat</p>
-                  <p className="text-sm text-neutral-500 mt-1">Klik untuk upload file Word (.doc/.docx)</p>
-                </>
-              )}
-            </div>
-          )}
-
-          <div className="mt-4 p-3 sm:p-4 bg-blue-50 border border-blue-200 rounded-lg">
-            <p className="text-sm font-semibold text-blue-800 mb-3">📋 Placeholder yang tersedia:</p>
-            <div className="grid grid-cols-2 gap-2">
-              {['{{nama}}', '{{npm}}', '{{fakultas}}', '{{prodi}}', '{{kegiatan}}', '{{tanggal}}', '{{tanggal_surat}}', '{{alasan}}'].map((p) => (
-                <code key={p} className="px-2 py-1.5 sm:px-3 sm:py-2 bg-white border border-blue-200 rounded text-xs sm:text-sm text-blue-700 font-mono text-center">
-                  {p}
-                </code>
-              ))}
-            </div>
-            <p className="text-xs text-blue-600 mt-3">💡 Gunakan placeholder ini di file Word. Data akan otomatis terisi saat generate surat.</p>
-          </div>
-        </div>
-      )}
 
       {/* Review Modal */}
       {reviewModal && (
@@ -985,18 +803,8 @@ export default function Dispensasi() {
               />
             </div>
 
-            {/* Generate Letter Button - Show only for approved without fileUrl */}
-            {reviewStatus === 'DISETUJUI' && !reviewModal.fileUrl && (
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
-                <p className="text-sm text-amber-800 mb-2">💡 Setelah menyetujui, Anda bisa generate surat menggunakan template.</p>
-              </div>
             )}
 
-            {/* Download Letter if already generated */}
-            {reviewModal.status === 'DISETUJUI' && reviewModal.fileUrl && (
-              <a href={reviewModal.fileUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 w-full py-2.5 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700">
-                <Download className="w-4 h-4" /> Download Surat
-              </a>
             )}
 
             <div className="flex gap-2">
