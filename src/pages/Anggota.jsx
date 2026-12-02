@@ -181,7 +181,7 @@ export default function Anggota() {
         <h2 className="text-base sm:text-lg font-semibold text-neutral-900">Divisi GenBI</h2>
 
         {filteredDivisions.length === 0 ? (
-          <div className="bg-white rounded-xl border border-neutral-200 p-8 sm:p-12 text-center">
+          <div className="bg-white rounded-2xl border border-neutral-200 p-8 sm:p-12 text-center">
             <div className="w-16 h-16 mx-auto bg-neutral-100 rounded-full flex items-center justify-center mb-4">
               <Search className="w-8 h-8 text-neutral-400" />
             </div>

@@ -549,7 +549,7 @@ export default function Profile() {
           <div className="bg-white rounded-lg border border-neutral-200">
             <div className="p-2.5 sm:p-3 border-b border-neutral-100 flex items-center justify-between">
               <p className="font-semibold text-[13px] sm:text-sm text-neutral-900">Riwayat Pembayaran</p>
-              <button onClick={generatePDF} className="px-2 py-1 bg-primary-600 text-white text-[11px] sm:text-[13px] font-medium rounded-md hover:bg-primary-700 flex items-center gap-1">
+              <button onClick={generatePDF} className="px-2 py-1 bg-primary-600 text-white text-[11px] sm:text-[13px] font-medium rounded-lg hover:bg-primary-700 flex items-center gap-1">
                 <Download className="w-3 h-3" /> PDF
               </button>
             </div>

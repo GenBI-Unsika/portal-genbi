@@ -115,7 +115,7 @@ export default function PusatInformasi() {
                         >
                             <SearchIcon size={16} className="group-hover:text-primary-600" />
                             <span className="flex-1 text-left">Cari dokumentasi...</span>
-                            <kbd className="flex h-6 items-center gap-0.5 rounded-md border border-neutral-200 bg-white px-1.5 text-[10px] font-medium text-neutral-400">
+                            <kbd className="flex h-6 items-center gap-0.5 rounded-md border border-neutral-200 bg-white px-1.5 text-[10px] font-medium text-neutral-500">
                                 <span className="text-xs">⌘</span>
                                 <span>K</span>
                             </kbd>
@@ -169,7 +169,7 @@ export default function PusatInformasi() {
                                                             setActiveItemId(it.id);
                                                             scrollContentToTop();
                                                         }}
-                                                        className={`flex w-full rounded-md px-3 py-1.5 text-xs text-left transition-all ${isActive
+                                                        className={`flex w-full rounded-lg px-3 py-1.5 text-xs text-left transition-all ${isActive
                                                                 ? 'bg-primary-600 font-bold text-white shadow-md shadow-primary-200'
                                                                 : 'text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900'
                                                             }`}
@@ -231,7 +231,7 @@ export default function PusatInformasi() {
                             {activeItem.tags && activeItem.tags.length > 0 && (
                                 <div className="mt-16 flex flex-wrap gap-2 pt-8 border-t border-neutral-100">
                                     {activeItem.tags.map((tag, idx) => (
-                                        <span key={idx} className="rounded-full bg-neutral-100 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-neutral-500 hover:bg-primary-100 hover:text-primary-700 transition-colors cursor-default">
+                                        <span key={idx} className="rounded-full bg-neutral-100 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-neutral-600 hover:bg-primary-100 hover:text-primary-700 transition-colors cursor-default">
                                             #{tag}
                                         </span>
                                     ))}
@@ -312,7 +312,7 @@ export default function PusatInformasi() {
                             />
                             <button
                                 onClick={() => setSearchOpen(false)}
-                                className="absolute right-6 rounded-lg bg-neutral-100 p-1.5 text-neutral-500 hover:bg-neutral-200 transition-colors"
+                                className="absolute right-6 rounded-lg bg-neutral-100 p-1.5 text-neutral-600 hover:bg-neutral-200 transition-colors"
                                 title="Tutup (Esc)"
                             >
                                 <X size={16} />
@@ -328,7 +328,7 @@ export default function PusatInformasi() {
                                     <p className="mt-4 text-sm font-medium text-neutral-400 lowercase tracking-widest">Ketik sesuatu untuk mulai mencari...</p>
                                     <div className="mt-8 flex flex-wrap justify-center gap-2">
                                         {['tutorial', 'kebijakan', 'kas', 'poin'].map(tag => (
-                                            <button key={tag} onClick={() => setSearchTerm(tag)} className="rounded-full bg-neutral-100 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-neutral-500 hover:bg-primary-100 hover:text-primary-700 transition-all">#{tag}</button>
+                                            <button key={tag} onClick={() => setSearchTerm(tag)} className="rounded-full bg-neutral-100 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-neutral-600 hover:bg-primary-100 hover:text-primary-700 transition-all">#{tag}</button>
                                         ))}
                                     </div>
                                 </div>

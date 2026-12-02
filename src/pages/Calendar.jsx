@@ -677,7 +677,7 @@ export default function ModernCalendar() {
                             key={ev.id}
                             type="button"
                             onClick={() => setSelectedEvent(ev)}
-                            className={`w-full text-left rounded-md px-2 py-1 text-xs font-medium border transition-all ${colors.bg} ${colors.text} ${colors.border} ${colors.hover} shadow-sm`}
+                            className={`w-full text-left rounded-lg px-2 py-1 text-xs font-medium border transition-all ${colors.bg} ${colors.text} ${colors.border} ${colors.hover} shadow-sm`}
                             title={ev.title}
                           >
                             <div className="flex items-start gap-1.5">
@@ -691,7 +691,7 @@ export default function ModernCalendar() {
                         );
                       })}
                       {items.length > 3 && (
-                        <button type="button" onClick={() => setSelectedEvent(items[0])} className="w-full text-left px-2 py-1 text-xs text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-md font-medium transition-colors">
+                        <button type="button" onClick={() => setSelectedEvent(items[0])} className="w-full text-left px-2 py-1 text-xs text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg font-medium transition-colors">
                           +{items.length - 3} lainnya
                         </button>
                       )}

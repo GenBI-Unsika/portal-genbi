@@ -145,7 +145,7 @@ export default function Leaderboard() {
 
         {/* Ringkasan Statistik */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 md:gap-4 animate-fade-in-up">
-          <div className="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-neutral-200 p-3 sm:p-4 md:p-5 hover:border-neutral-300 transition-colors">
+          <div className="bg-white rounded-2xl sm:rounded-2xl shadow-sm border border-neutral-200 p-3 sm:p-4 md:p-5 hover:border-neutral-300 transition-colors">
             <div className="flex items-center gap-3 sm:gap-4">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center flex-shrink-0">
                 <Trophy className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
@@ -156,7 +156,7 @@ export default function Leaderboard() {
               </div>
             </div>
           </div>
-          <div className="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-neutral-200 p-3 sm:p-4 md:p-5 hover:border-neutral-300 transition-colors">
+          <div className="bg-white rounded-2xl sm:rounded-2xl shadow-sm border border-neutral-200 p-3 sm:p-4 md:p-5 hover:border-neutral-300 transition-colors">
             <div className="flex items-center gap-3 sm:gap-4">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center flex-shrink-0">
                 <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
@@ -167,7 +167,7 @@ export default function Leaderboard() {
               </div>
             </div>
           </div>
-          <div className="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-neutral-200 p-3 sm:p-4 md:p-5 hover:border-neutral-300 transition-colors">
+          <div className="bg-white rounded-2xl sm:rounded-2xl shadow-sm border border-neutral-200 p-3 sm:p-4 md:p-5 hover:border-neutral-300 transition-colors">
             <div className="flex items-center gap-3 sm:gap-4">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center flex-shrink-0">
                 <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
@@ -183,7 +183,7 @@ export default function Leaderboard() {
         {/* Konten Utama - Tampilan */}
         <div className={`grid gap-3 sm:gap-4 transition-all ${selectedMember ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'}`}>
           {/* Leaderboard */}
-          <div className="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-neutral-200 p-3 sm:p-4 md:p-6">
+          <div className="bg-white rounded-2xl sm:rounded-2xl shadow-sm border border-neutral-200 p-3 sm:p-4 md:p-6">
             <h2 className="text-title font-semibold mb-3 sm:mb-4">Peringkat Anggota</h2>
             <ol className="divide-y divide-neutral-200">
               {sorted.map((m, idx) => {

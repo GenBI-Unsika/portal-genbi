@@ -92,7 +92,7 @@ export default function AppLayout() {
             </nav>
 
             <div className="mt-auto px-2 pb-4">
-              <button onClick={doLogout} className="flex w-full items-center justify-center gap-2 rounded-xl bg-neutral-800 hover:bg-neutral-900 border border-neutral-200 px-3 py-2.5 text-sm font-medium text-white transition focus-ring">
+              <button onClick={doLogout} className="flex w-full items-center justify-center gap-2 rounded-lg bg-neutral-800 hover:bg-neutral-900 border border-neutral-200 px-3 py-2.5 text-sm font-medium text-white transition focus-ring">
                 <LogOut className="h-4 w-4" />
                 {!collapsed && <span>Logout</span>}
               </button>

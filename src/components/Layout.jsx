@@ -178,7 +178,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={doLogout}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-secondary-600 hover:bg-secondary-700 border border-secondary-600 px-3 py-2.5 text-sm font-semibold text-[rgb(255,255,255)] focus-ring"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-secondary-600 hover:bg-secondary-700 border border-secondary-600 px-3 py-2.5 text-sm font-semibold text-[rgb(255,255,255)] focus-ring"
             >
               <LogOut className="h-4 w-4" />
               {!collapsed && <span>Logout</span>}
@@ -193,7 +193,7 @@ export default function Layout() {
             <div className="flex items-center gap-3 px-4 py-3 md:px-8 md:py-4">
 
               <div className="flex md:hidden items-center gap-2.5">
-                <img src="/favicon-genbi.webp" alt="GenBI" className="h-9 w-9 rounded-md border border-neutral-200 object-cover" />
+                <img src="/favicon-genbi.webp" alt="GenBI" className="h-9 w-9 rounded-lg border border-neutral-200 object-cover" />
                 <h2 className="text-base font-semibold text-neutral-900">Portal GenBI</h2>
               </div>
 

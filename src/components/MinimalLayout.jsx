@@ -102,7 +102,7 @@ export default function MinimalLayout() {
             <div className="flex items-center gap-4">
               <NavLink to="/" className="flex items-center gap-3 group">
                 <div className="relative">
-                  <img src="/favicon-genbi.webp" alt="GenBI Unsika" className="h-9 w-9 rounded-xl border border-slate-200/80 object-cover shadow-soft-sm transition-transform group-hover:scale-105" />
+                  <img src="/favicon-genbi.webp" alt="GenBI Unsika" className="h-9 w-9 rounded-lg border border-slate-200/80 object-cover shadow-soft-sm transition-transform group-hover:scale-105" />
                   <div className="absolute inset-0 rounded-xl ring-2 ring-primary-500/0 group-hover:ring-primary-500/20 transition-all" />
                 </div>
                 <div className="hidden sm:block">
@@ -122,7 +122,7 @@ export default function MinimalLayout() {
                     key={to}
                     to={to}
                     className={`
-                      relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium
+                      relative flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
                       transition-all duration-200 ease-out
                       ${isActive ? 'text-primary-700 bg-primary-50/80' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'}
                     `}
@@ -149,7 +149,7 @@ export default function MinimalLayout() {
               {/* Logout - Desktop */}
               <button
                 onClick={doLogout}
-                className="hidden md:flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200/80 bg-white hover:bg-red-50 hover:border-red-200 hover:text-red-600 text-slate-600 transition-all shadow-soft-sm"
+                className="hidden md:flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200/80 bg-white hover:bg-red-50 hover:border-red-200 hover:text-red-700 text-slate-600 transition-all shadow-soft-sm"
               >
                 <LogOut className="h-4 w-4" />
               </button>
@@ -175,7 +175,7 @@ export default function MinimalLayout() {
                     to={to}
                     onClick={() => setMobileOpen(false)}
                     className={`
-                      flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium
+                      flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium
                       transition-all duration-200
                       ${isActive ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'}
                     `}
@@ -192,7 +192,7 @@ export default function MinimalLayout() {
                     await doLogout();
                     setMobileOpen(false);
                   }}
-                  className="flex w-full items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition-all"
+                  className="flex w-full items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-all"
                 >
                   <LogOut className="h-5 w-5" />
                   <span>Logout</span>
